@@ -44,7 +44,7 @@ export function BlogListing({ page = 1 }: { page?: number }) {
           <nav className="pagination" aria-label="Blog pages">{Array.from({ length: total }, (_, index) => index + 1).map(number => <a className={number === page ? 'active' : ''} aria-current={number === page ? 'page' : undefined} href={number === 1 ? '/blog' : `/blog/page/${number}`} key={number}>{number}</a>)}</nav>
         </div>
       </section>
-      {page === 2 && <FeaturedComparison />}
+      {page === 1 && <FeaturedComparison />}
     </main>
     <Footer />
   </>;
