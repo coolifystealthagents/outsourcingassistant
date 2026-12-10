@@ -35,7 +35,7 @@ export async function GET() {
     .map((page) => [`/blog/page/${page}`, staticLastModified['/blog']] as const);
   const candidates = [
     ...staticEntries,
-    ...fleetServices.map((service) => [`/services/${service.slug}`, serviceLastModified] as const),
+    ...["/services/crm-reporting-and-analysis", "/services/crm-data-entry-outsourcing", "/services/hubspot-data-management-virtual-assistant", "/services/document-proofreading-and-formatting-services", "/services/virtual-executive-briefing-preparation", "/services/corporate-travel-booking-virtual-assistant", "/services/custom-itinerary-planning", "/services/email-drafting-and-follow-up", "/services/executive-inbox-cleanup-virtual-assistant", "/services/phone-call-handling", "/services/event-reservation-booking", "/services/newsletter-creation-and-distribution", "/services/data-entry-and-reporting-virtual-assistant", "/services/task-management-liaison", "/services/invoice-filing-assistant", "/services/transcription-services", "/services/appointment-scheduling-services", "/services/virtual-executive-assistant-for-founders", "/services/event-planning-assistance"].map(path=>[path,serviceLastModified] as const),...fleetServices.map((service) => [`/services/${service.slug}`, serviceLastModified] as const),
     ...blogPosts.map((post) => [
       `/blog/${post.slug}`,
       post.rich?.updated ?? post.rich?.published ?? post.published ?? staticLastModified['/blog'],
