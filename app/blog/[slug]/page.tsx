@@ -15,13 +15,27 @@ function blogToc(post: BlogPost): TocItem[] {
     section(4); section(5); section(6); section(7);
     headings.push({ label: 'Keep planning the handoff' }, { label: post.rich.banners[2].title });
   } else {
-    post.sections.forEach(item => headings.push({ label: item.heading }));
+    post.sections.forEach(item => {
+      if ((item.paragraphs?.length ?? 0) > 0 || (item.bullets?.length ?? 0) > 0 || item.body) headings.push({ label: item.heading });
+    });
     if (post.internalLinks?.length) headings.push({ label: 'Keep planning' });
   }
   headings.push({ label: 'Questions people ask' });
   post.faqs.forEach(faq => headings.push({ label: faq.q, level: 3 }));
-  headings.push({ label: post.rich ? 'Sources' : 'Reference notes' });
+  const continuous = !post.rich && (post.banners?.length ?? 0) > 0;
+  if (!continuous) headings.push({ label: post.rich ? 'Sources' : 'Reference notes' });
   return headings.map((item, index) => ({ ...item, id: headingId(item.label, index) }));
+}
+
+const hasSectionContent = (section: BlogPost['sections'][number]) =>
+  (section.paragraphs?.length ?? 0) > 0 || (section.bullets?.length ?? 0) > 0 || Boolean(section.body);
+
+function InlineText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
+  return <>{parts.map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return match ? <a key={index} href={match[2]}>{match[1]}</a> : <Fragment key={index}>{part}</Fragment>;
+  })}</>;
 }
 
 const tocId = (items: TocItem[], label: string) => items.find(item => item.label === label)?.id;
@@ -35,10 +49,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = blogPosts.find((item) => item.slug === slug);
   if (!post) return { title: 'Guide not found' };
   const hero = resolveBlogImage(post);
-  const datedTitle = /(?:\d{4}-\d{2}-\d{2}|(?:january|february|march|april|may|june|july|august|september|october|november|december)-\d{1,2}-\d{4})$/i.test(post.slug)
+  const datedTitle = post.metaTitle ?? (/(?:\d{4}-\d{2}-\d{2}|(?:january|february|march|april|may|june|july|august|september|october|november|december)-\d{1,2}-\d{4})$/i.test(post.slug)
     ? `${post.title} (${post.published})`
-    : post.title;
-  const description = `${post.excerpt} Guide: ${datedTitle}.`;
+    : post.title);
+  const description = post.metaDescription ?? `${post.excerpt} Guide: ${datedTitle}.`;
   return {
     title: datedTitle,
     description,
@@ -47,15 +61,65 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-function ArticleSections({ post, start, end, items }: { post: BlogPost; start: number; end: number; items: TocItem[] }) {
+function ArticleSections({ post, start, end, items, hideMeta = false }: { post: BlogPost; start: number; end: number; items: TocItem[]; hideMeta?: boolean }) {
   const published = post.rich?.published ?? post.published;
-  return <>{start === 0 && published ? <div className="article-meta"><time dateTime={published}>Published {new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(`${published}T00:00:00Z`))}</time><span>{post.minutes} minute read</span></div> : null}{post.sections.slice(start, end).map((section) => (
+  return <>{!hideMeta && start === 0 && published ? <div className="article-meta"><time dateTime={published}>Published {new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(`${published}T00:00:00Z`))}</time><span>{post.minutes} minute read</span></div> : null}{post.sections.slice(start, end).filter(hasSectionContent).map((section) => (
     <section className="card article-block" key={section.heading}>
       <h2 id={tocId(items, section.heading)} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>{section.heading}</h2>
-      {section.paragraphs?.length ? section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>) : <p>{section.body}</p>}
-      {section.bullets ? <ul className="list">{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul> : null}
+      {section.paragraphs?.length ? section.paragraphs.map((paragraph) => <p key={paragraph}><InlineText text={paragraph} /></p>) : section.body ? <p><InlineText text={section.body} /></p> : null}
+      {section.bullets ? (section.ordered
+        ? <ol className="list checklist-list">{section.bullets.map((bullet) => <li key={bullet}><InlineText text={bullet} /></li>)}</ol>
+        : <ul className="list">{section.bullets.map((bullet) => <li key={bullet}><InlineText text={bullet} /></li>)}</ul>) : null}
+      {section.outro?.map((paragraph) => <p key={paragraph}><InlineText text={paragraph} /></p>)}
     </section>
   ))}</>;
+}
+
+function StandardBanner({ banner, position }: { banner: NonNullable<BlogPost['banners']>[number]; position: number }) {
+  return <aside className={`article-banner article-banner-${position} owner-sheet-banner`} data-article-banner={position} data-banner-position={position}>
+    <div className="article-banner-panel">
+      <p className="eyebrow">{banner.eyebrow}</p>
+      <p className="article-banner-title">{banner.title}</p>
+      <p className="article-banner-body">{banner.body}</p>
+      <a className="btn primary article-banner-cta owner-sheet-banner-button" data-banner-cta href={banner.href}>{banner.label}</a>
+    </div>
+  </aside>;
+}
+
+function StandardPost({ post, items }: { post: BlogPost; items: TocItem[] }) {
+  const hero = resolveBlogImage(post);
+  const published = post.rich?.published ?? post.published;
+  const updated = post.rich?.updated ?? post.updated;
+  const banners = post.banners ?? [];
+  const splitAt = Math.min(3, post.sections.length);
+  const faqId = tocId(items, 'Questions people ask');
+  return <>
+    <header className="owner-split-hero">
+      <div className="owner-hero-copy">
+        <h1>{post.title}</h1>
+        <p className="lead">{post.excerpt}</p>
+        {published ? <div className="article-meta"><time dateTime={published}>Published {new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(`${published}T00:00:00Z`))}</time><span>{post.minutes} minute read</span>{updated && updated !== published ? <span>Updated {updated}</span> : null}</div> : null}
+        <div className="takeaway"><b>Key takeaway:</b> {post.takeaway}</div>
+      </div>
+      <figure className="owner-hero-media"><img className="article-hero-image" src={hero.url} alt={hero.alt} width="1600" height="900" /></figure>
+    </header>
+    <div className="article-body" data-article-body>
+      {post.intro?.map((paragraph) => <p key={paragraph}><InlineText text={paragraph} /></p>)}
+      {banners[0] ? <StandardBanner banner={banners[0]} position={1} /> : null}
+      <ArticleSections post={post} start={0} end={splitAt} items={items} hideMeta />
+      {banners[1] ? <StandardBanner banner={banners[1]} position={2} /> : null}
+      <ArticleSections post={post} start={splitAt} end={post.sections.length} items={items} hideMeta />
+      <section className="card article-block" aria-labelledby={faqId}>
+        <h2 id={faqId} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Questions people ask</h2>
+        {post.faqs.map((faq) => <div className="faq" key={faq.q}><h3 id={tocId(items, faq.q)} className="article-subsection-heading" style={{ scrollMarginTop: '7rem' }}>{faq.q}</h3><p>{faq.a}</p></div>)}
+      </section>
+      {banners[2] ? <StandardBanner banner={banners[2]} position={3} /> : null}
+      <section className="card article-block" aria-labelledby="references">
+        <h2 id="references" className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>References</h2>
+        <ul className="list reference-list">{(post.citations ?? sourceNotes).map((source) => <li key={source.url}><a href={source.url}>{source.name}</a>. {source.note}</li>)}</ul>
+      </section>
+    </div>
+  </>;
 }
 
 function ArticleBanner({ banner, position, items }: { banner: NonNullable<BlogPost['rich']>['banners'][number]; position: number; items: TocItem[] }) {
@@ -168,5 +232,8 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: post.faqs.map((faq) => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: site.url }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.url}/blog` }, { '@type': 'ListItem', position: 3, name: post.title, item: `${site.url}/blog/${post.slug}` }] }
   ];
-  return <><Header/><main id="main-content" className="section"><JsonLd data={schema}/><div className="container"><EditorialLayout items={items} family="blog" related={related} contentClassName={`article ${post.rich ? 'rich-article' : ''}${(post.published ?? '') >= '2026-11-05' ? ' continuous-article' : ''}`}><h1>{post.title}</h1><p className="lead">{post.excerpt}</p><img className="article-hero-image" src={hero.url} alt={hero.alt} width="1600" height="900" /><div className="takeaway"><b>Key takeaway:</b> {post.takeaway}</div>{post.rich ? <RichPost post={post as BlogPost & { rich: NonNullable<BlogPost['rich']> }} items={items} /> : <><ArticleSections post={post} start={0} end={post.sections.length} items={items} />{post.internalLinks?.length ? <section className="card"><h2 id={tocId(items, 'Keep planning')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Keep planning</h2>{post.internalLinks.map((link) => <p key={link.href}><a href={link.href}>{link.label}</a></p>)}</section> : null}<section className="card"><h2 id={tocId(items, 'Questions people ask')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Questions people ask</h2>{post.faqs.map((faq) => <div key={faq.q} className="faq"><h3 id={tocId(items, faq.q)} className="article-subsection-heading" style={{ scrollMarginTop: '7rem' }}>{faq.q}</h3><p>{faq.a}</p></div>)}</section><section className="card"><h2 id={tocId(items, 'Reference notes')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Reference notes</h2><p>These links are a starting point for general context. They are not custom legal, tax, hiring, or cybersecurity advice.</p><ul className="list">{(post.citations ?? sourceNotes).map((source) => <li key={source.url}><a href={source.url}>{source.name}</a>: {source.note}</li>)}</ul></section></>}</EditorialLayout></div>{post.cta ? <p className="container"><a className="btn primary" href={post.cta.href}>{post.cta.label}</a></p> : <CTA/>}</main><Footer/></>;
+  const continuous = !post.rich && (post.banners?.length ?? 0) > 0;
+  return <><Header/><main id="main-content" className="section"><JsonLd data={schema}/><div className="container"><EditorialLayout items={items} family="blog" related={related} contentClassName={`article ${post.rich ? 'rich-article' : ''}${(post.published ?? '') >= '2026-11-05' ? ' continuous-article' : ''}`}>
+    {post.rich ? <><h1>{post.title}</h1><p className="lead">{post.excerpt}</p><img className="article-hero-image" src={hero.url} alt={hero.alt} width="1600" height="900" /><div className="takeaway"><b>Key takeaway:</b> {post.takeaway}</div><RichPost post={post as BlogPost & { rich: NonNullable<BlogPost['rich']> }} items={items} /></> : continuous ? <StandardPost post={post} items={items} /> : <><h1>{post.title}</h1><p className="lead">{post.excerpt}</p><img className="article-hero-image" src={hero.url} alt={hero.alt} width="1600" height="900" /><div className="takeaway"><b>Key takeaway:</b> {post.takeaway}</div><ArticleSections post={post} start={0} end={post.sections.length} items={items} />{post.internalLinks?.length ? <section className="card"><h2 id={tocId(items, 'Keep planning')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Keep planning</h2>{post.internalLinks.map((link) => <p key={link.href}><a href={link.href}>{link.label}</a></p>)}</section> : null}<section className="card"><h2 id={tocId(items, 'Questions people ask')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Questions people ask</h2>{post.faqs.map((faq) => <div key={faq.q} className="faq"><h3 id={tocId(items, faq.q)} className="article-subsection-heading" style={{ scrollMarginTop: '7rem' }}>{faq.q}</h3><p>{faq.a}</p></div>)}</section><section className="card"><h2 id={tocId(items, 'Reference notes')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Reference notes</h2><p>These links are a starting point for general context. They are not custom legal, tax, hiring, or cybersecurity advice.</p><ul className="list">{(post.citations ?? sourceNotes).map((source) => <li key={source.url}><a href={source.url}>{source.name}</a>: {source.note}</li>)}</ul></section></>}
+  </EditorialLayout></div>{post.cta ? <p className="container"><a className="btn primary" href={post.cta.href}>{post.cta.label}</a></p> : <CTA/>}</main><Footer/></>;
 }

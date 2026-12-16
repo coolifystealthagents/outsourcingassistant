@@ -56,11 +56,11 @@ function generatedEditorialImage(family: 'blog' | 'research', title: string, slu
 }
 
 export function resolveBlogImage(post: { title: string; slug: string; image?: EditorialImage }): EditorialImage {
-  return generatedEditorialImage('blog', post.title, post.slug);
+  return post.image ?? generatedEditorialImage('blog', post.title, post.slug);
 }
 
 export function resolveResearchImage(post: { title: string; slug: string; image?: EditorialImage }): EditorialImage {
-  return generatedEditorialImage('research', post.title, post.slug);
+  return post.image ?? generatedEditorialImage('research', post.title, post.slug);
 }
 
 export const indexImages = {

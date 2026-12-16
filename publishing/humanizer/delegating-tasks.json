@@ -1,0 +1,32 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/delegating-tasks.before.md",
+  "before_sha256": "8e53634e26f11667ace38ee5ab9c096ce88051eb4c3164edff84844890b14608",
+  "audit_path": "publishing/humanizer/delegating-tasks.audit.md",
+  "final_sha256": "18613417dabd48afeece17ecf7189f9d59fcff4797d49d0a9bc97f4f46b5b3ec",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Delegating Tasks",
+    "Importance of Effective Delegation",
+    "Common Challenges in Delegating Tasks",
+    "Tips for Successful Delegation",
+    "Delegation Strategies for Busy Managers",
+    "Tools to Support Delegation",
+    "Conclusion and Best Practices",
+    "Questions people ask",
+    "What is task delegation?",
+    "How do I start delegating tasks?",
+    "What should I never hand off?",
+    "How many tasks should I hand off at first?",
+    "What if a worker asks for help?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
