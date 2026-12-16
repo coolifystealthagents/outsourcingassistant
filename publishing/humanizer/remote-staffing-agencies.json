@@ -1,0 +1,31 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/remote-staffing-agencies.before.md",
+  "before_sha256": "710a9ce84d2efb5b5690c8933a9113ad56fd48b3bc685b0379e1c72c93193756",
+  "audit_path": "publishing/humanizer/remote-staffing-agencies.audit.md",
+  "final_sha256": "ff9bbfaee07770de0ef9c934add354414dc809cd67c4871d4d537540760bbdc9",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Remote Staffing Agencies",
+    "Overview of Remote Staffing Agencies",
+    "Benefits of Using Staffing Agencies for Remote Jobs",
+    "Top Agencies for Remote Hiring",
+    "How to Choose the Right Agency",
+    "Tips for Successful Remote Staffing",
+    "Summary and Resources",
+    "Questions people ask",
+    "What is a remote staffing agency?",
+    "How much do remote staffing agencies charge?",
+    "Can a small firm use a remote staffing agency?",
+    "What should I check before I sign?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
