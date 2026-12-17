@@ -1,0 +1,7 @@
+# Humanizer audit: outsourced doers virtual assistant
+
+Pass 1 humanize: reviewed the complete pre-edit draft saved at publishing/humanizer/outsourced-doers-virtual-assistant.before.md. Split dense paragraphs into short 2-3 sentence paragraphs and used natural contractions. Kept every sheet outline heading, the required FAQ question, the CRM administration link target, the exact metadata, and both first-party Doneverse sources.
+
+Pass 2 audit: read the whole article for Humanizer patterns. Replaced the work-versus-person contrast with "Keep feedback about the task." Replaced repeated sentence openings in the pricing and conclusion paragraphs. Checked for em dashes, curly quotes, forced triads, staged openers, inflated claims, and AI stock phrases. Removed no facts, prices, names, or links. The Doneverse home page and pricing guide were fetched on 2026-12-17 to confirm the Doer title, Philippines base, 160+ hours of training, one-business focus, excluded tasks, and the $25-$150/hour freelancer and $1,500-$4,000/month pre-trained helper ranges.
+
+Pass 3 final_fix: read the final Markdown from top to bottom. Kept the $500 for 20 hours example clearly labeled as made-up, and kept the note that Doneverse's ranges are company figures rather than an independent study. Preserved frontmatter, slug, publication date, all links, and factual claims. Metrics after final fix: grade 3.67, average sentence 8.37 words, 0 sentences over 25 words; headings match the JSON report.

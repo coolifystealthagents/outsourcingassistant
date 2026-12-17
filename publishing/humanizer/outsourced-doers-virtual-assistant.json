@@ -1,0 +1,31 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/outsourced-doers-virtual-assistant.before.md",
+  "before_sha256": "fdfbaa5dc3dca1b34d3a7c925aa8216652b51433a8ca832a4892c8eebbb99db9",
+  "audit_path": "publishing/humanizer/outsourced-doers-virtual-assistant.audit.md",
+  "final_sha256": "65465624d72c16732536362e61d302fb268787d212f29501c79dbc695b34e2ab",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Outsourced Doers Virtual Assistant",
+    "What Tasks Are Commonly Outsourced to Virtual Assistants?",
+    "Roles and Responsibilities of Outsourced Doers",
+    "Hiring Remote Marketing Help",
+    "Cost Considerations and Budgeting",
+    "Best Practices for Managing Outsourced Assistants",
+    "Conclusion and Tips",
+    "Questions people ask",
+    "Which tasks are best suited for outsourcing to virtual assistants?",
+    "What is an outsourced doers virtual assistant?",
+    "How much does remote marketing help cost?",
+    "How do I start with a virtual assistant?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
