@@ -14,7 +14,10 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-US', {
 export function BlogListing({ page = 1 }: { page?: number }) {
   const total = Math.max(1, Math.ceil(blogPosts.length / PAGE_SIZE));
   if (page < 1 || page > total) notFound();
-  const posts = blogPosts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const publishedOn = (post: (typeof blogPosts)[number]) => post.rich?.published ?? post.published ?? '';
+  const posts = [...blogPosts]
+    .sort((a, b) => publishedOn(b).localeCompare(publishedOn(a)))
+    .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   return <>
     <Header />
     <main id="main-content" className="fleet-main">
