@@ -2,9 +2,9 @@
   "policy": "plain-language-humanizer-2026-12-08",
   "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
   "before_path": "publishing/humanizer/remote-staffing-companies.before.md",
-  "before_sha256": "72a5e1c0a1f0ad77ee42e873838c7477a85cae8b7c9ea303bd821ed57a862664",
+  "before_sha256": "cb4ddfe487313b4045bb41a78c3bb7a74c1df83097dc72656e78effa8331bf22",
   "audit_path": "publishing/humanizer/remote-staffing-companies.audit.md",
-  "final_sha256": "cb4ddfe487313b4045bb41a78c3bb7a74c1df83097dc72656e78effa8331bf22",
+  "final_sha256": "e115181df557a5437141761e6933c6ad4f193950ba1b84b5c6eb1c24889a35c7",
   "passes": [
     "humanize",
     "audit",
