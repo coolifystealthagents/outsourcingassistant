@@ -38,6 +38,11 @@ function InlineText({ text }: { text: string }) {
   })}</>;
 }
 
+function FaqAnswer({ text }: { text: string }) {
+  const paragraphs = text.split(/\n\s*\n/).map(part => part.trim()).filter(Boolean);
+  return <>{paragraphs.map((paragraph) => <p key={paragraph}><InlineText text={paragraph} /></p>)}</>;
+}
+
 const tocId = (items: TocItem[], label: string) => items.find(item => item.label === label)?.id;
 
 export function generateStaticParams() {
@@ -111,7 +116,7 @@ function StandardPost({ post, items }: { post: BlogPost; items: TocItem[] }) {
       <ArticleSections post={post} start={splitAt} end={post.sections.length} items={items} hideMeta />
       <section className="card article-block" aria-labelledby={faqId}>
         <h2 id={faqId} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Questions people ask</h2>
-        {post.faqs.map((faq) => <div className="faq" key={faq.q}><h3 id={tocId(items, faq.q)} className="article-subsection-heading" style={{ scrollMarginTop: '7rem' }}>{faq.q}</h3><p>{faq.a}</p></div>)}
+        {post.faqs.map((faq) => <div className="faq" key={faq.q}><h3 id={tocId(items, faq.q)} className="article-subsection-heading" style={{ scrollMarginTop: '7rem' }}>{faq.q}</h3><FaqAnswer text={faq.a} /></div>)}
       </section>
       {banners[2] ? <StandardBanner banner={banners[2]} position={3} /> : null}
       <section className="card article-block" aria-labelledby="references">
@@ -209,7 +214,7 @@ function RichPost({ post, items }: { post: BlogPost & { rich: NonNullable<BlogPo
       <div className="related-path-grid">{rich.internalLinks.map((link) => <a href={link.href} key={link.href}><strong>{link.label}</strong><span>{link.note}</span></a>)}</div>
     </section>
     <ArticleBanner banner={rich.banners[2]} position={3} items={items} />
-    <section className="card article-block"><h2 id={tocId(items, 'Questions people ask')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Questions people ask</h2>{post.faqs.map((faq) => <div key={faq.q} className="faq"><h3 id={tocId(items, faq.q)} className="article-subsection-heading" style={{ scrollMarginTop: '7rem' }}>{faq.q}</h3><p>{faq.a}</p></div>)}</section>
+    <section className="card article-block"><h2 id={tocId(items, 'Questions people ask')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Questions people ask</h2>{post.faqs.map((faq) => <div key={faq.q} className="faq"><h3 id={tocId(items, faq.q)} className="article-subsection-heading" style={{ scrollMarginTop: '7rem' }}>{faq.q}</h3><FaqAnswer text={faq.a} /></div>)}</section>
     <section className="card article-block numbered-sources" aria-labelledby="sources-heading">
       <h2 id={tocId(items, 'Sources')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Sources</h2>
       <p>The figures and guidance above come from the original publishers. Each note says how the source was used.</p>
@@ -234,6 +239,6 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   ];
   const continuous = !post.rich && (post.banners?.length ?? 0) > 0;
   return <><Header/><main id="main-content" className="section"><JsonLd data={schema}/><div className="container"><EditorialLayout items={items} family="blog" related={related} contentClassName={`article ${post.rich ? 'rich-article' : ''}${(post.published ?? '') >= '2026-11-05' ? ' continuous-article' : ''}`}>
-    {post.rich ? <><h1>{post.title}</h1><p className="lead">{post.excerpt}</p><img className="article-hero-image" src={hero.url} alt={hero.alt} width="1600" height="900" /><div className="takeaway"><b>Key takeaway:</b> {post.takeaway}</div><RichPost post={post as BlogPost & { rich: NonNullable<BlogPost['rich']> }} items={items} /></> : continuous ? <StandardPost post={post} items={items} /> : <><h1>{post.title}</h1><p className="lead">{post.excerpt}</p><img className="article-hero-image" src={hero.url} alt={hero.alt} width="1600" height="900" /><div className="takeaway"><b>Key takeaway:</b> {post.takeaway}</div><ArticleSections post={post} start={0} end={post.sections.length} items={items} />{post.internalLinks?.length ? <section className="card"><h2 id={tocId(items, 'Keep planning')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Keep planning</h2>{post.internalLinks.map((link) => <p key={link.href}><a href={link.href}>{link.label}</a></p>)}</section> : null}<section className="card"><h2 id={tocId(items, 'Questions people ask')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Questions people ask</h2>{post.faqs.map((faq) => <div key={faq.q} className="faq"><h3 id={tocId(items, faq.q)} className="article-subsection-heading" style={{ scrollMarginTop: '7rem' }}>{faq.q}</h3><p>{faq.a}</p></div>)}</section><section className="card"><h2 id={tocId(items, 'Reference notes')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Reference notes</h2><p>These links are a starting point for general context. They are not custom legal, tax, hiring, or cybersecurity advice.</p><ul className="list">{(post.citations ?? sourceNotes).map((source) => <li key={source.url}><a href={source.url}>{source.name}</a>: {source.note}</li>)}</ul></section></>}
+    {post.rich ? <><h1>{post.title}</h1><p className="lead">{post.excerpt}</p><img className="article-hero-image" src={hero.url} alt={hero.alt} width="1600" height="900" /><div className="takeaway"><b>Key takeaway:</b> {post.takeaway}</div><RichPost post={post as BlogPost & { rich: NonNullable<BlogPost['rich']> }} items={items} /></> : continuous ? <StandardPost post={post} items={items} /> : <><h1>{post.title}</h1><p className="lead">{post.excerpt}</p><img className="article-hero-image" src={hero.url} alt={hero.alt} width="1600" height="900" /><div className="takeaway"><b>Key takeaway:</b> {post.takeaway}</div><ArticleSections post={post} start={0} end={post.sections.length} items={items} />{post.internalLinks?.length ? <section className="card"><h2 id={tocId(items, 'Keep planning')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Keep planning</h2>{post.internalLinks.map((link) => <p key={link.href}><a href={link.href}>{link.label}</a></p>)}</section> : null}<section className="card"><h2 id={tocId(items, 'Questions people ask')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Questions people ask</h2>{post.faqs.map((faq) => <div key={faq.q} className="faq"><h3 id={tocId(items, faq.q)} className="article-subsection-heading" style={{ scrollMarginTop: '7rem' }}>{faq.q}</h3><FaqAnswer text={faq.a} /></div>)}</section><section className="card"><h2 id={tocId(items, 'Reference notes')} className="article-section-heading" style={{ scrollMarginTop: '7rem' }}>Reference notes</h2><p>These links are a starting point for general context. They are not custom legal, tax, hiring, or cybersecurity advice.</p><ul className="list">{(post.citations ?? sourceNotes).map((source) => <li key={source.url}><a href={source.url}>{source.name}</a>: {source.note}</li>)}</ul></section></>}
   </EditorialLayout></div>{post.cta ? <p className="container"><a className="btn primary" href={post.cta.href}>{post.cta.label}</a></p> : <CTA/>}</main><Footer/></>;
 }
