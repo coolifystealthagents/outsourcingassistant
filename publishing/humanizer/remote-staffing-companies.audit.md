@@ -1,0 +1,7 @@
+# Humanizer audit: remote staffing companies
+
+Pass 1 humanize: reviewed the complete pre-edit draft saved at publishing/humanizer/remote-staffing-companies.before.md. Kept all five sheet outline headings, the required FAQ wording, the CRM administration link target, and the exact metadata. Added natural contractions such as "doesn't" and "aren't". Replaced unverified Frontline Houston page claims (street address, page-specific list, review quote) with first-party facts verified on 2026-12-18 from the StaffWorks home and employer testimonials pages plus the Frontline Source Group home, pricing, and warranty pages.
+
+Pass 2 audit: read the whole article for Humanizer patterns. Removed the unsupported review paraphrase, attributed the 98.94% executive retention figure to Frontline's own records, and corrected the temp warranty wording to "aren't satisfied in the first four hours" with a replacement and no bill for those hours. Checked for em dashes, curly quotes, forced triads, staged openers, inflated claims, and AI stock phrases. Every body paragraph has 2-3 sentences except the two required single-sentence FAQ answers.
+
+Pass 3 final_fix: read the final Markdown from top to bottom. Preserved frontmatter, slug, date 2026-12-18, the CRM administration link, the FAQ answers, and all factual claims. Metrics after final fix: grade 3.64, average sentence 7.79 words, 0 sentences over 25 words, 1216 prose words within the 1,100-1,700 target; headings match the JSON report.

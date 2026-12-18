@@ -1,0 +1,30 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/remote-staffing-companies.before.md",
+  "before_sha256": "72a5e1c0a1f0ad77ee42e873838c7477a85cae8b7c9ea303bd821ed57a862664",
+  "audit_path": "publishing/humanizer/remote-staffing-companies.audit.md",
+  "final_sha256": "cb4ddfe487313b4045bb41a78c3bb7a74c1df83097dc72656e78effa8331bf22",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Remote Staffing Companies",
+    "Introduction to Remote Staffing Companies",
+    "Benefits of Using Remote Staffing Agencies",
+    "Popular Remote Staffing Agencies in Different Regions",
+    "How to Choose the Right Remote Staffing Company",
+    "Case Studies: Successful Remote Staffing Placements",
+    "Questions people ask",
+    "What is a remote staffing company?",
+    "How do remote staffing agencies differ from temp agencies?",
+    "How much do remote staffing companies charge?",
+    "How do I start with a remote staffing company?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
