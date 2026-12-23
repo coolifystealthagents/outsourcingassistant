@@ -1,0 +1,196 @@
+[
+  {
+    "name": "Inbox & calendar",
+    "items": [
+      {
+        "path": "/services/executive-calendar-management",
+        "title": "Executive Calendar Management",
+        "description": "Coordinate executive schedules, meeting preparation and approved inbox handoffs.",
+        "image": "/service-overview/889480d470fc.webp"
+      },
+      {
+        "path": "/services/inbox-triage",
+        "title": "Inbox Triage",
+        "description": "Sort incoming messages by agreed priority and prepare routine follow-up.",
+        "image": "/service-overview/6097fa98d195.webp"
+      },
+      {
+        "path": "/services/meeting-administration",
+        "title": "Meeting Administration",
+        "description": "Coordinate meeting arrangements, confirmations and attendee materials.",
+        "image": "/service-overview/3513d942ab05.webp"
+      },
+      {
+        "path": "/services/email-drafting-and-follow-up",
+        "title": "Email Drafting and Follow-Up Tracking Assistant",
+        "description": "Prepare approved email drafts and maintain follow-up reminders.",
+        "image": "/service-overview/47f985a09abd.webp"
+      },
+      {
+        "path": "/services/executive-inbox-cleanup-virtual-assistant",
+        "title": "Executive Inbox Cleanup and Email Management Virtual Assistant",
+        "description": "Organize executive inboxes with labels, priority rules and outstanding requests.",
+        "image": "/service-overview/718c39dee3f5.webp"
+      },
+      {
+        "path": "/services/appointment-scheduling-services",
+        "title": "Outsourced Appointment Scheduling & Confirmation Support",
+        "description": "Coordinate booking, changes and confirmations for approved appointments.",
+        "image": "/service-overview/e724591a97eb.webp"
+      }
+    ]
+  },
+  {
+    "name": "Travel & events",
+    "items": [
+      {
+        "path": "/services/travel-coordination",
+        "title": "Travel Coordination",
+        "description": "Prepare travel arrangements and track itinerary updates.",
+        "image": "/service-overview/82e805f1f98c.webp"
+      },
+      {
+        "path": "/services/corporate-travel-booking-virtual-assistant",
+        "title": "Corporate Travel Booking Virtual Assistant",
+        "description": "Research flight and hotel options within approved booking instructions.",
+        "image": "/service-overview/8049947bdf34.webp"
+      },
+      {
+        "path": "/services/custom-itinerary-planning",
+        "title": "Custom Travel Itinerary Creation",
+        "description": "Assemble travel itineraries with confirmed reservations and reference details.",
+        "image": "/service-overview/3decc4b91690.webp"
+      },
+      {
+        "path": "/services/event-reservation-booking",
+        "title": "Reservation & Event Ticket Booking Service",
+        "description": "Coordinate approved reservations, ticket requests and booking confirmations.",
+        "image": "/service-overview/351635f30498.webp"
+      },
+      {
+        "path": "/services/event-planning-assistance",
+        "title": "Virtual Event Planning Assistance for Business Meetings",
+        "description": "Organize business meeting logistics and vendor follow-up records.",
+        "image": "/service-overview/14f85f9c07dc.webp"
+      }
+    ]
+  },
+  {
+    "name": "CRM & reporting",
+    "items": [
+      {
+        "path": "/services/crm-administration",
+        "title": "CRM Administration",
+        "description": "Maintain CRM contact records, merge duplicates and correct approved fields.",
+        "image": "/service-overview/0dae9eb1b3ac.webp"
+      },
+      {
+        "path": "/services/crm-reporting-and-analysis",
+        "title": "CRM Reporting And Analysis Services",
+        "description": "Compile defined CRM reports and review-ready dashboard updates.",
+        "image": "/service-overview/0f7da55260fc.webp"
+      },
+      {
+        "path": "/services/crm-data-entry-outsourcing",
+        "title": "CRM Data Entry Services",
+        "description": "Enter approved CRM details and maintain consistent records.",
+        "image": "/service-overview/69e546832e22.webp"
+      },
+      {
+        "path": "/services/hubspot-data-management-virtual-assistant",
+        "title": "HubSpot Data Management Virtual Assistant Support",
+        "description": "Maintain HubSpot contact records and prepare cleanup or deduplication work.",
+        "image": "/service-overview/3f9964276051.webp"
+      },
+      {
+        "path": "/services/data-entry-and-reporting-virtual-assistant",
+        "title": "Data Entry, Reporting & Documentation Support",
+        "description": "Enter source-backed records and prepare routine documentation and reports.",
+        "image": "/service-overview/15de10c57cc8.webp"
+      }
+    ]
+  },
+  {
+    "name": "Office & project administration",
+    "items": [
+      {
+        "path": "/services/document-production",
+        "title": "Document Production",
+        "description": "Format documents and apply approved templates for review.",
+        "image": "/service-overview/0ec91c8af8be.webp"
+      },
+      {
+        "path": "/services/personal-executive-support",
+        "title": "Personal Executive Support",
+        "description": "Coordinate defined personal and executive administrative requests.",
+        "image": "/service-overview/22c1867e3338.webp"
+      },
+      {
+        "path": "/services/research-briefing",
+        "title": "Research Briefing",
+        "description": "Research approved vendor and software options and prepare source-backed briefs.",
+        "image": "/service-overview/196ea501ed62.webp"
+      },
+      {
+        "path": "/services/vendor-follow-up",
+        "title": "Vendor Follow-Up",
+        "description": "Track vendor requests, responses and assigned follow-up actions.",
+        "image": "/service-overview/e57f85d3a21a.webp"
+      },
+      {
+        "path": "/services/document-proofreading-and-formatting-services",
+        "title": "Document Proofreading and Formatting Support for Business Teams",
+        "description": "Proofread and format documents using agreed editorial standards.",
+        "image": "/service-overview/e0b8f335d5c7.webp"
+      },
+      {
+        "path": "/services/virtual-executive-briefing-preparation",
+        "title": "Virtual Executive Briefing Preparation Support",
+        "description": "Assemble board and business-review briefing materials from approved inputs.",
+        "image": "/service-overview/2b532c50db4f.webp"
+      },
+      {
+        "path": "/services/phone-call-handling",
+        "title": "Inbound and Outbound Call Handling Support",
+        "description": "Handle approved inbound and outbound call requests and document outcomes.",
+        "image": "/service-overview/694d5c11dde0.webp"
+      },
+      {
+        "path": "/services/newsletter-creation-and-distribution",
+        "title": "Email Newsletter Drafting and Sending Support",
+        "description": "Prepare approved newsletter content and coordinate sending arrangements.",
+        "image": "/service-overview/47ecffbff02f.webp"
+      },
+      {
+        "path": "/services/task-management-liaison",
+        "title": "Task Management and Stakeholder Liaison Support",
+        "description": "Maintain task records and coordinate stakeholder handoffs in approved systems.",
+        "image": "/service-overview/14654781097f.webp"
+      },
+      {
+        "path": "/services/invoice-filing-assistant",
+        "title": "Invoice Filing for Financial Review Support",
+        "description": "File approved invoice records and prepare documentation for financial review.",
+        "image": "/service-overview/902f5b713ca0.webp"
+      },
+      {
+        "path": "/services/transcription-services",
+        "title": "Transcription Services",
+        "description": "Transcribe approved recordings with the requested speaker and formatting rules.",
+        "image": "/service-overview/c78bdeb2c82c.webp"
+      },
+      {
+        "path": "/services/virtual-executive-assistant-for-founders",
+        "title": "Virtual Executive Assistant for Founders and Entrepreneurs",
+        "description": "Maintain founder calendars, scheduling and executive follow-through.",
+        "image": "/service-overview/dfaa798f22bd.webp"
+      },
+      {
+        "path": "/services/project-administration",
+        "title": "Project Administration",
+        "description": "Coordinate project records, deadlines and accountable owners.",
+        "image": "/service-overview/081743a445ee.webp"
+      }
+    ]
+  }
+]

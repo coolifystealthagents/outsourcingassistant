@@ -1,0 +1,73 @@
+{
+  "heading": "Choose what comes off your desk.",
+  "intro": "Put recurring administrative, customer, operations and specialist support on a defined schedule. Start with a responsibility your team can train and review clearly.",
+  "directory": "Outsourcing assistant services",
+  "dirIntro": "Explore the work your team can delegate within an agreed scope.",
+  "scopeTitle": "A practical support assignment",
+  "scopeIntro": "Agree on the expected output, access arrangements and the person responsible for reviewing each assignment.",
+  "scope": [
+    [
+      "Scheduling, communication and administrative organization",
+      "Define recurring tasks, required inputs and approved communication procedures."
+    ],
+    [
+      "Customer, operations and specialist office workflows",
+      "Organize records, track assigned work and bring open questions to the named reviewer."
+    ],
+    [
+      "Decisions and approvals",
+      "Policy decisions, permissions, financial commitments and professional judgments remain with your authorized team."
+    ]
+  ],
+  "workflow": [
+    [
+      "Define the assignment",
+      "Start with a recurring office queue. Agree on workload, priorities and the expected output."
+    ],
+    [
+      "Match relevant experience",
+      "Discuss the systems, coverage hours and experience required for a realistic assignment."
+    ],
+    [
+      "Set up the handoff",
+      "Confirm approved systems, working hours and example outputs. Start with a representative assignment."
+    ],
+    [
+      "Review and refine",
+      "With your designated owner, review completed tasks, open questions and exception handling before expanding the scope."
+    ]
+  ],
+  "faqIntro": "Set clear expectations for the assignment, permissions and review process.",
+  "faq": [
+    [
+      "Can we start with a recurring office queue?",
+      "Yes. Agree on the recurring tasks, expected output and named reviewer before adding related work."
+    ],
+    [
+      "Can the assistant use our existing systems?",
+      "Discuss approved systems, working hours and example outputs during scoping. Your team controls access and training."
+    ],
+    [
+      "Who approves the completed work?",
+      "Policy decisions, permissions, financial commitments and professional judgments remain with your authorized team."
+    ],
+    [
+      "How should we prepare for the first conversation?",
+      "Bring the expected workload, a redacted example and the review criteria. Discuss how to review completed tasks, open questions and exception handling."
+    ]
+  ],
+  "close": [
+    "Discuss the work you need to hand over.",
+    "Share your recurring tasks, systems, coverage requirements and review arrangements to establish a defined role."
+  ],
+  "ctaLabel": "Book a Free Consultation",
+  "heroId": "",
+  "ctaId": "",
+  "scopeCtaId": "",
+  "hero": {
+    "src": "/service-overview/hero.webp",
+    "alt": "Colleagues discussing a plan during an office presentation",
+    "width": 1320,
+    "height": 880
+  }
+}
