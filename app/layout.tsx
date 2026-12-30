@@ -7,6 +7,7 @@ import { site } from './data';
 import { VisibleTextSanitizer } from './site-client';
 
 import "./site-chrome-fixes.css";
+import "./typography.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
