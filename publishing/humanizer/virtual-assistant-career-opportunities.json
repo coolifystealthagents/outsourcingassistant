@@ -1,0 +1,30 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/virtual-assistant-career-opportunities.before.md",
+  "before_sha256": "c1c87006e5a3dfe2a33caff31a5d88ba0bbc30fd895563df3282f8336a7d57ff",
+  "audit_path": "publishing/humanizer/virtual-assistant-career-opportunities.audit.md",
+  "final_sha256": "06e6758f6cb5e33fb4537011ff54046cd23ec743df1efc87280bd5c9d5654077",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Virtual Assistant Career Opportunities",
+    "Overview of Virtual Assistant Careers",
+    "Current Job Openings in California and Texas",
+    "Skills and Qualifications Needed",
+    "Career Growth and Advancement in Virtual Assistance",
+    "How to Apply and Prepare for Virtual Assistant Roles",
+    "Questions people ask",
+    "What is a virtual assistant?",
+    "Do you need a degree to become a virtual assistant?",
+    "How much can a virtual assistant earn?",
+    "How can I start a virtual assistant career?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
